@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Hra</title>
+    <style>
+        body {
+            background: #222;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        #game {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background: #444;
+            margin: 20px auto;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+
+        .player, .enemy {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+        }
+
+        .player {
+            background: url("27-270404_cartoon-stick-man-png-transparent-png.png") no-repeat center/cover;
+            left: 50px;
+            top: 150px;
+        }
+
+        .enemy {
+            background: url("kindpng_23362.png") no-repeat center/cover;
+            left: 500px;
+            top: 150px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Chyti nepřítele</h1>
+<p>Ovládání: Šipky ⬅️ ⬆️ ➡️ ⬇️</p>
+
+<div id="game">
+    <div class="player" id="player"></div>
+    <div class="enemy" id="enemy"></div>
+</div>
+
+<p id="status">Chyti nepřítele</p>
+
+<script>
+    const player = document.getElementById("player");
+    const enemy = document.getElementById("enemy");
+    const statusText = document.getElementById("status");
+
+    let playerX = 50;
+    let playerY = 150;
+
+    document.addEventListener("keydown", function (e) {
+        const speed = 10;
+
+        if (e.key === "ArrowLeft") playerX -= speed;
+        if (e.key === "ArrowRight") playerX += speed;
+        if (e.key === "ArrowUp") playerY -= speed;
+        if (e.key === "ArrowDown") playerY += speed;
+
+        playerX = Math.max(0, Math.min(550, playerX));
+        playerY = Math.max(0, Math.min(350, playerY));
+
+        player.style.left = playerX + "px";
+        player.style.top = playerY + "px";
+
+        checkCollision();
+    });
+
+    function checkCollision() {
+        const playerRect = player.getBoundingClientRect();
+        const enemyRect = enemy.getBoundingClientRect();
+
+        if (
+            playerRect.left < enemyRect.right &&
+            playerRect.right > enemyRect.left &&
+            playerRect.top < enemyRect.bottom &&
+            playerRect.bottom > enemyRect.top
+        ) {
+            statusText.textContent = "🎉 Chytil jsi nepřítele!";
+        }
+    }
+</script>
+
+</body>
+</html>
